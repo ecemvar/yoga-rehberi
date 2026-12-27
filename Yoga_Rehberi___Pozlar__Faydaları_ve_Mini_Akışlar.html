@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2d4f43" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Yoga Rehberi" />
+  <title>Yoga Rehberi — Pozlar, Faydaları ve Mini Akışlar</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f5f7f4;
+      color: #1e2923;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #cbd5cf;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-24 sm:pb-10">
+  <!-- Üst Başlık -->
+  <header class="sticky top-0 z-30 border-b border-[#dfe6e0] bg-[#f5f7f4]/95 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex h-16 items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#2d4f43] text-[#e7efe9] shadow-sm">
+            <i data-lucide="flower-2" class="h-5 w-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="truncate text-base font-extrabold tracking-tight text-[#1e2923] sm:text-lg">
+              Yoga Rehberi
+            </h1>
+            <p class="truncate text-[11px] font-medium text-[#5c6f65]">
+              40 poz, faydaları &amp; rehberli mini akışlar
+            </p>
+          </div>
+        </div>
+
+        <!-- Masaüstü Sekmeler -->
+        <nav class="hidden sm:flex items-center gap-1 rounded-xl bg-[#e5ece7] p-1">
+          <button type="button" data-tab="poses" class="desk-tab rounded-lg px-3 py-1.5 text-xs font-semibold transition">Pozlar</button>
+          <button type="button" data-tab="routines" class="desk-tab rounded-lg px-3 py-1.5 text-xs font-semibold transition">Mini Akışlar</button>
+          <button type="button" data-tab="favorites" class="desk-tab inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition">
+            Favoriler
+            <span id="deskFavBadge" class="hidden rounded-full bg-[#b5654d] px-1.5 py-0.5 text-[10px] font-bold text-white">0</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-2 rounded-xl border border-[#d7e0da] bg-white px-3 py-1.5 shadow-sm">
+          <i data-lucide="flame" class="h-4 w-4 text-[#b5654d]"></i>
+          <div class="text-left leading-tight">
+            <p id="completedCount" class="text-xs font-extrabold tabular-nums text-[#1e2923]">0</p>
+            <p class="text-[9px] font-medium text-[#6b7f75]">pratik</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-5 sm:px-6 space-y-5">
+    <!-- Arama ve Filtreler -->
+    <section id="filterSection" class="space-y-3">
+      <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7c9085]"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Poz veya ihtiyaç ara (ör. bel ağrısı, stres, uyku, denge)..."
+            class="w-full rounded-2xl border border-[#d7e0da] bg-white py-2.5 pl-10 pr-9 text-sm text-[#1e2923] shadow-sm placeholder:text-[#8fa198] focus:border-[#2d4f43] focus:outline-none focus:ring-2 focus:ring-[#2d4f43]/15"
+          />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-[#7c9085] hover:bg-[#e5ece7]">
+            <i data-lucide="x" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <select id="levelSelect" class="rounded-2xl border border-[#d7e0da] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#2e4037] shadow-sm focus:border-[#2d4f43] focus:outline-none sm:w-44">
+          <option value="">Tüm Seviyeler</option>
+          <option value="Başlangıç">Başlangıç</option>
+          <option value="Orta">Orta</option>
+        </select>
+      </div>
+
+      <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+    </section>
+
+    <!-- İçerik -->
+    <section id="mainContent"></section>
+
+    <footer class="pt-2 text-center text-[11px] leading-relaxed text-[#6b7f75]">
+      Bu rehber genel iyi oluş ve bilgilendirme amaçlıdır. Fıtık, eklem sakatlığı, tansiyon sorunu veya hamilelik gibi özel durumlarınız varsa pozları uygulamadan önce doktorunuza ya da uzman bir yoga eğitmenine danışın.
+    </footer>
+  </main>
+
+  <!-- Poz Detay Modalı -->
+  <div id="detailOverlay" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-[#101c17]/55 backdrop-blur-[2px] sm:items-center sm:p-4" role="dialog" aria-modal="true">
+    <div class="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
+      <div id="detailHeader" class="px-5 pb-5 pt-4 text-white bg-gradient-to-br from-[#2d4f43] to-[#1e352d]">
+        <div class="flex items-center justify-between gap-2">
+          <span id="dCategoryBadge" class="rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold backdrop-blur"></span>
+          <div class="flex items-center gap-1.5">
+            <button id="dFavBtn" type="button" class="rounded-full bg-white/20 p-2 text-white backdrop-blur hover:bg-white/30" title="Favorilere ekle/çıkar">
+              <i data-lucide="heart" class="h-4 w-4"></i>
+            </button>
+            <button id="closeDetailBtn" type="button" class="rounded-full bg-white/20 p-2 text-white backdrop-blur hover:bg-white/30" title="Kapat">
+              <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+        <div class="mt-4 flex items-center gap-3.5">
+          <div id="dIcon" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-3xl backdrop-blur"></div>
+          <div class="min-w-0">
+            <h2 id="dName" class="text-xl font-extrabold leading-tight sm:text-2xl"></h2>
+            <p id="dSanskrit" class="mt-0.5 text-xs font-medium text-white/80"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="detailBody" class="flex-1 overflow-y-auto px-5 py-5 space-y-5 scrollbar-thin"></div>
+
+      <div class="flex items-center justify-between gap-2 border-t border-[#e4ebe6] bg-[#f8faf8] px-5 py-3">
+        <span id="dPoseTimerText" class="text-sm font-extrabold tabular-nums text-[#2d4f43]">00:45</span>
+        <div class="flex items-center gap-2">
+          <button id="dTimerResetBtn" type="button" class="rounded-xl border border-[#cfd9d2] bg-white px-3 py-1.5 text-xs font-semibold text-[#33483e] hover:bg-[#f0f4f1]">Sıfırla</button>
+          <button id="dTimerToggleBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-[#2d4f43] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#233e34]">
+            <i data-lucide="play" class="h-3.5 w-3.5"></i>
+            Başlat
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rehberli Akış (Pratik) Modalı -->
+  <div id="routineOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#101c17]/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <div class="bg-[#2d4f43] px-5 py-4 text-white flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-white/70">Rehberli Akış</p>
+          <h2 id="rtTitle" class="text-base font-extrabold"></h2>
+        </div>
+        <button id="closeRoutineBtn" type="button" class="rounded-full bg-white/15 p-1.5 text-white hover:bg-white/25">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div class="h-1.5 w-full bg-[#e4ebe6]">
+        <div id="rtProgressBar" class="h-full bg-[#b5654d] transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div class="p-6 text-center space-y-4">
+        <div id="rtStepLabel" class="text-xs font-bold text-[#6b7f75]"></div>
+        <div id="rtPoseIcon" class="mx-auto h-36 w-56 overflow-hidden rounded-2xl border border-[#dce6df] bg-[#eef4f0]"></div>
+        <div>
+          <h3 id="rtPoseName" class="text-xl font-extrabold text-[#1e2923]"></h3>
+          <p id="rtPoseCue" class="mt-1.5 text-xs leading-relaxed text-[#52665c]"></p>
+        </div>
+
+        <div id="rtTimer" class="text-5xl font-extrabold tabular-nums tracking-tight text-[#2d4f43]">00:45</div>
+
+        <div class="flex items-center justify-center gap-3 pt-2">
+          <button id="rtPrevBtn" type="button" class="rounded-xl border border-[#cfd9d2] p-2.5 text-[#33483e] hover:bg-[#f0f4f1]" title="Önceki poz">
+            <i data-lucide="skip-back" class="h-5 w-5"></i>
+          </button>
+          <button id="rtToggleBtn" type="button" class="inline-flex min-w-[130px] items-center justify-center gap-2 rounded-2xl bg-[#b5654d] px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#9f543e]">
+            Başlat
+          </button>
+          <button id="rtNextBtn" type="button" class="rounded-xl border border-[#cfd9d2] p-2.5 text-[#33483e] hover:bg-[#f0f4f1]" title="Sonraki poz">
+            <i data-lucide="skip-forward" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobil Alt Menü -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 flex items-center justify-around border-t border-[#dfe6e0] bg-white/95 px-2 py-2 backdrop-blur sm:hidden">
+    <button type="button" data-tab="poses" class="mob-tab flex flex-col items-center gap-0.5 rounded-xl px-4 py-1 text-[11px] font-medium">
+      <i data-lucide="compass" class="h-5 w-5"></i>
+      <span>Pozlar</span>
+    </button>
+    <button type="button" data-tab="routines" class="mob-tab flex flex-col items-center gap-0.5 rounded-xl px-4 py-1 text-[11px] font-medium">
+      <i data-lucide="play-circle" class="h-5 w-5"></i>
+      <span>Akışlar</span>
+    </button>
+    <button type="button" data-tab="favorites" class="mob-tab relative flex flex-col items-center gap-0.5 rounded-xl px-4 py-1 text-[11px] font-medium">
+      <i data-lucide="heart" class="h-5 w-5"></i>
+      <span>Favoriler</span>
+      <span id="mobFavBadge" class="hidden absolute right-2 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#b5654d] px-1 text-[9px] font-bold text-white">0</span>
+    </button>
+  </nav>
+
+  <div id="toastContainer" class="fixed bottom-20 right-4 z-[70] flex flex-col gap-2 sm:bottom-5"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'yoga_rehberi_v1';
+
+      const CATEGORIES = [
+        'Tümü',
+        'Bel & Omurga',
+        'Stres & Uyku',
+        'Güç & Merkez',
+        'Denge & Odak',
+        'Kalça & Esneme',
+        'Dinlenme'
+      ];
+
+      const POSES = [
+        {
+          id: 'p1',
+          name: 'Dağ Pozu',
+          sanskrit: 'Tadasana · Mountain Pose',
+          emoji: '⛰️',
+          category: 'Denge & Odak',
+          level: 'Başlangıç',
+          durationSec: 45,
+          focus: 'Duruş & Farkındalık',
+          benefits: [
+            'Duruş bozukluğunu düzeltmeye yardımcı olur ve omurgayı hizalar.',
+            'Ayak bileği, diz ve uyluk kaslarını farkındalıkla aktive eder.',
+            'Nefesi sakinleştirerek zihinsel odaklanmayı artırır.'
+          ],
+          steps: [
+            'Ayaklarınız kalça genişliğinde veya başparmaklar bitişik durun.',
+            'Ağırlığınızı ayak tabanlarının dört köşesine eşit dağıtın.',
+            'Omuzlarınızı geriye ve aşağıya bırakın; başınızın tepesiyle tavana doğru uzayın.',
+            'Çenenizi yere paralel tutarak 5–8 derin nefes alın.'
+          ],
+          breath: 'Burundan 4 saniyede nefes alın, göğüs kafesini genişletin; 4 saniyede yavaşça verin.',
+          caution: 'Baş dönmesi hissederseniz ayaklarınızı biraz daha geniş açıp gözlerinizi açık tutun.'
+        },
+        {
+          id: 'p2',
+          name: 'Çocuk Pozu',
+          sanskrit: 'Balasana · Child\'s Pose',
+          emoji: '🌿',
+          category: 'Dinlenme',
+          level: 'Başlangıç',
+          durationSec: 60,
+          focus: 'Sakinleşme & Bel Rahatlama',
+          benefits: [
+            'Bel, sırt ve omuzlardaki gerginliği nazikçe serbest bırakır.',
+            'Sinir sistemini sakinleştirerek stres ve yorgunluğu azaltır.',
+            'Kalça, uyluk ve ayak bileklerini yumuşakça esnetir.'
+          ],
+          steps: [
+            'Dizlerinizi matın üzerine koyup kalçanızı topuklarınıza doğru indirin.',
+            'İsterseniz dizlerinizi mat genişliğinde açarak karnınıza yer açın.',
+            'Kollarınızı öne doğru uzatın ve alnınızı mata (veya bir yastığa) yaslayın.',
+            'Her nefes verişte omuzlarınızın ve belinizin ağırlaşmasına izin verin.'
+          ],
+          breath: 'Nefesi sırtınıza ve kürek kemiklerinizin arasına doğru yönlendirip uzun verişler yapın.',
+          caution: 'Diz hassasiyetiniz varsa dizlerin altına veya arkasına katlanmış bir battaniye yerleştirin.'
+        },
+        {
+          id: 'p3',
+          name: 'Aşağı Bakan Köpek',
+          sanskrit: 'Adho Mukha Svanasana',
+          emoji: '🔺',
+          category: 'Bel & Omurga',
+          level: 'Başlangıç',
+          durationSec: 45,
+          focus: 'Tüm Vücut Esneme',
+          benefits: [
+            'Omurgayı uzatır, arka bacak (hamstring) ve baldırları esnetir.',
+            'Kol, omuz ve sırt kaslarını güçlendirir.',
+            'Başı kalp hizasının altına getirerek kan dolaşımını canlandırır ve zihni tazeler.'
+          ],
+          steps: [
+            'Dört ayak pozisyonundan parmak uçlarınızı mata takıp kalçanızı yukarı ve geriye itin.',
+            'Eller omuz genişliğinde, parmaklar açık ve tüm avuç içi matta sabit olsun.',
+            'Dizlerinizi hafifçe bükülü tutarak omurganızı uzun tutmaya odaklanın.',
+            'Başınızı kolların arasına serbest bırakın ve derin nefes alın.'
+          ],
+          breath: 'Nefes alırken kalçayı yukarı uzatın, verirken topuklarınızı yere yaklaştırın.',
+          caution: 'El bileği hassasiyeti veya kontrolsüz yüksek tansiyon durumunda süreyi kısa tutun.'
+        },
+        {
+          id: 'p4',
+          name: 'Kedi – İnek Akışı',
+          sanskrit: 'Marjaryasana – Bitilasana',
+          emoji: '〰️',
+          category: 'Bel & Omurga',
+          level: 'Başlangıç',
+          durationSec: 60,
+          focus: 'Omurga Mobilitesi',
+          benefits: [
+            'Masa başı kaynaklı bel, sırt ve boyun tutukluğunu hızla hafifletir.',
+            'Omurganın esnekliğini ve nefes-hareket uyumunu geliştirir.',
+            'Karın ve sırt kaslarını nazikçe ısıtır.'
+          ],
+          steps: [
+            'Eller omuz altında, dizler kalça altında olacak şekilde dört ayak pozisyonuna gelin.',
+            'Nefes alırken karnı yere yaklaştırıp göğsü ileri açın ve hafifçe yukarı bakın (İnek).',
+            'Nefes verirken ellerle yere basıp sırtı tavana doğru kamburlaştırın ve çeneyi göğse yaklaştırın (Kedi).',
+            'Hareketi nefesinizle senkronize şekilde yavaşça tekrarlayın.'
+          ],
+          breath: 'Her nefes alışta açılın, her nefes verişte omurgayı yuvarlayın.',
+          caution: 'Boyun fıtığınız varsa yukarı bakmak yerine bakışınızı ileri-aşağı yönlendirin.'
+        },
+        {
+          id: 'p5',
+          name: 'Kobra Pozu',
+          sanskrit: 'Bhujangasana · Cobra Pose',
+          emoji: '🌅',
+          category: 'Bel & Omurga',
+          level: 'Başlangıç',
+          durationSec: 30,
+          focus: 'Göğüs Açma & Sırt Gücü',
+          benefits: [
+            'Omurgayı güçlendirir ve kambur duruş eğilimini dengeler.',
+            'Göğüs kafesini ve akciğerleri açarak daha derin nefes almayı destekler.',
+            'Sırt kaslarını aktive eder ve yorgunluğu azaltır.'
+          ],
+          steps: [
+            'Yüzüstü uzanın, ellerinizi omuzlarınızın altına yerleştirin ve dirsekleri gövdeye yakın tutun.',
+            'Ayak üstleri yere nazikçe bastırsın.',
+            'Nefes alırken sırt kaslarınızdan güç alarak göğsünüzü yerden kaldırın.',
+            'Omuzlarınızı kulaklardan uzak tutarak birkaç nefes kalın.'
+          ],
+          breath: 'Nefes alırken göğsü ileri uzatın, verirken yumuşakça yere dönün.',
+          caution: 'Belde sıkışma hissederseniz gövdeyi daha alçakta tutun (Bebek Kobra).'
+        },
+        {
+          id: 'p6',
+          name: 'Savaşçı I',
+          sanskrit: 'Virabhadrasana I',
+          emoji: '🛡️',
+          category: 'Güç & Merkez',
+          level: 'Başlangıç',
+          durationSec: 45,
+          focus: 'Bacak Gücü & Kalça',
+          benefits: [
+            'Bacak, kalça ve merkez (core) kaslarını güçlendirir.',
+            'Omuzları, göğüs kafesini ve kalça fleksörlerini esnetir.',
+            'Enerji ve özgüven hissini artırır.'
+          ],
+          steps: [
+            'Bir ayağınızla öne büyük bir adım atın; ön diz ayak bileğinin üzerinde 90° bükülü olsun.',
+            'Arka ayak yaklaşık 45° dışa dönük ve tabanı matta sağlam dursun.',
+            'Göğüs ve kalçanızı öne çevirip kollarınızı yukarı kaldırın.',
+            'Omuzları rahat bırakıp güçlü ve sakin nefes alın (iki tarafı da uygulayın).'
+          ],
+          breath: 'Nefes alırken parmak uçlarına uzanın, verirken ön dizde dengelenin.',
+          caution: 'Diz ağrısı varsa öndeki bacağı daha az bükün.'
+        },
+        {
+          id: 'p7',
+          name: 'Savaşçı II',
+          sanskrit: 'Virabhadrasana II',
+          emoji: '⚡',
+          category: 'Güç & Merkez',
+          level: 'Başlangıç',
+          durationSec: 45,
+          focus: 'Dayanıklılık & Odak',
+          benefits: [
+            'Alt vücut dayanıklılığını ve bacak gücünü geliştirir.',
+            'İç bacakları ve kalçaları açar.',
+            'Bakışı tek noktaya sabitleyerek zihinsel odaklanmayı güçlendirir.'
+          ],
+          steps: [
+            'Ayaklarınızı geniş açın; ön ayak düz ileri, arka ayak hafifçe içe baksın.',
+            'Ön dizinizi ayak bileği hizasına getirin; kollarınızı omuz hizasında iki yana açın.',
+            'Gövdenizi merkezde dik tutup bakışlarınızı öndeki elin orta parmağına yöneltin.',
+            'Güçlü duruşu koruyup iki tarafı eşit süre uygulayın.'
+          ],
+          breath: 'Nefes verişlerde omuzlarınızı gevşetirken bacaklardaki sağlamlığı hissedin.',
+          caution: 'Ön dizin içe çökmemesine dikkat edin; küçük parmak yönünde hizalı kalsın.'
+        },
+        {
+          id: 'p8',
+          name: 'Ağaç Pozu',
+          sanskrit: 'Vrksasana · Tree Pose',
+          emoji: '🌳',
+          category: 'Denge & Odak',
+          level: 'Başlangıç',
+          durationSec: 45,
+          focus: 'Denge & Zihin Sakinliği',
+          benefits: [
+            'Dengeyi, ayak bileği ve bacak stabilitesini güçlendirir.',
+            'Dağınık zihni toparlayarak konsantrasyonu artırır.',
+            'Duruş farkındalığını destekler.'
+          ],
+          steps: [
+            'Ağırlığınızı tek ayağa verin ve bakışlarınızı karşıda sabit bir noktaya kilitleyin.',
+            'Diğer ayağın tabanını ayak bileğine, baldırınıza veya üst iç bacağınıza (diz eklemine değil!) yerleştirin.',
+            'Ellerinizi göğüs önünde birleştirin ya da kollarınızı yukarı uzatın.',
+            'İki bacak için de tekrarlayın.'
+          ],
+          breath: 'Sakin ve ritmik burun nefesi dengeyi korumayı kolaylaştırır.',
+          caution: 'Dengede zorlanırsanız bir elinizle duvardan destek alabilirsiniz.'
+        },
+        {
+          id: 'p9',
+          name: 'Üçgen Pozu',
+          sanskrit: 'Trikonasana · Triangle Pose',
+          emoji: '📐',
+          category: 'Kalça & Esneme',
+          level: 'Orta',
+          durationSec: 45,
+          focus: 'Yan Gövde Esneme',
+          benefits: [
+            'Yan gövde, kalça ve arka bacak kaslarını derinlemesine esnetir.',
+            'Göğüs kafesini açar ve omurgaya ferahlık verir.',
+            'Denge ve koordinasyonu geliştirir.'
+          ],
+          steps: [
+            'Ayaklarınızı geniş açın, ön ayak düz ileri baksın; iki bacak da uzun kalsın.',
+            'Kollarınızı iki yana açıp gövdenizi öne doğru uzatın.',
+            'Öndeki elinizi baldırınıza, ayak bileğinize veya bir bloğa koyun; diğer kolu tavana uzatın.',
+            'Göğsünüzü yan duvara doğru açık tutun.'
+          ],
+          breath: 'Her nefes alışta omurgayı uzatın, nefes verişte göğsü nazikçe açın.',
+          caution: 'Boynunuz yorulursa yukarı yerine yana veya yere bakabilirsiniz.'
+        },
+        {
+          id: 'p10',
+          name: 'Köprü Pozu',
+          sanskrit: 'Setu Bandhasana',
+          emoji: '🌉',
+          category: 'Bel & Omurga',
+          level: 'Başlangıç',
+          durationSec: 45,
+          focus: 'Bel & Kalça Güçlendirme',
+          benefits: [
+            'Kalça, bel ve arka bacak kaslarını güçlendirir.',
+            'Masa başında kısalan kalça önü kaslarını ve göğsü açar.',
+            'Hafif ters duruş etkisiyle yorgunluk ve kaygıyı azaltmaya yardımcı olur.'
+          ],
+          steps: [
+            'Sırtüstü uzanın, dizlerinizi büküp ayak tabanlarınızı kalçanıza yakın ve kalça genişliğinde yere koyun.',
+            'Kollar gövdenin yanında, avuç içleri yere baksın.',
+            'Nefes verirken ayaklarla yere basıp kalçanızı yavaşça yukarı kaldırın.',
+            'Dizlerinizi paralel tutarak birkaç derin nefes kalın.'
+          ],
+          breath: 'Göğsü çeneye doğru yumuşakça açarken karından derin nefes alın.',
+          caution: 'Pozdayken başınızı sağa sola çevirmeyin; boynunuz nötr kalsın.'
+        },
+        {
+          id: 'p11',
+          name: 'Güvercin Pozu',
+          sanskrit: 'Eka Pada Rajakapotasana',
+          emoji: '🕊️',
+          category: 'Kalça & Esneme',
+          level: 'Orta',
+          durationSec: 60,
+          focus: 'Derin Kalça Açıcı',
+          benefits: [
+            'Kalça çevresi ve piriformis kasındaki gerginliği açar.',
+            'Uzun süre oturmaya bağlı bel gerginliğini hafifletebilir.',
+            'Duygusal ve zihinsel gevşemeyi destekler.'
+          ],
+          steps: [
+            'Dört ayaktan sağ dizinizi sağ el bileğinizin arkasına getirin ve sol bacağınızı geriye uzatın.',
+            'Kalçanızın iki yanının eşit hizada kalmasına dikkat edin (gerekirse altına yastık koyun).',
+            'İsterseniz dik kalın ya da dirseklerinizin üzerine inip öne yumuşakça eğilin.',
+            'Diğer taraf için aynı süreyi uygulayın.'
+          ],
+          breath: 'Uzun nefes verişlerle kalçadaki gerginliğin çözülmesine izin verin.',
+          caution: 'Dizde keskin ağrı olursa pozdan hemen çıkın veya sırtüstü İğne Deliği pozunu deneyin.'
+        },
+        {
+          id: 'p12',
+          name: 'Sandalye Pozu',
+          sanskrit: 'Utkatasana · Chair Pose',
+          emoji: '🔥',
+          category: 'Güç & Merkez',
+          level: 'Orta',
+          durationSec: 30,
+          focus: 'Güç & Isınma',
+          benefits: [
+            'Uyluk, kalça, baldır ve merkez kaslarını hızla güçlendirir.',
+            'Nabzı hafifçe yükselterek vücudu ısıtır ve canlandırır.',
+            'Omuz ve sırt kaslarını aktive eder.'
+          ],
+          steps: [
+            'Ayaklarınız kalça genişliğinde veya bitişik durun.',
+            'Kalçanızı geriye doğru görünmez bir sandalyeye oturuyormuş gibi indirin.',
+            'Ağırlığınızı topuklarınıza verip göğsünüzü açık tutun; kollarınızı yukarı uzatın.',
+            'Belde aşırı kavis oluşturmadan karın kaslarınızı hafifçe toparlayın.'
+          ],
+          breath: 'Zorlanırken nefesinizi tutmayın; burundan düzenli ve güçlü nefes verin.',
+          caution: 'Diz hassasiyetiniz varsa daha az alçalın ve sırtınızı duvara yaslayarak uygulayın.'
+        },
+        {
+          id: 'p13',
+          name: 'Oturarak Öne Eğilme',
+          sanskrit: 'Paschimottanasana',
+          emoji: '🌙',
+          category: 'Stres & Uyku',
+          level: 'Başlangıç',
+          durationSec: 60,
+          focus: 'Esneme & Sakinleşme',
+          benefits: [
+            'Sırt, bel ve arka bacak kaslarını boydan boya esnetir.',
+            'Zihni yatıştırır; akşamları uykuya geçişi kolaylaştırır.',
+            'Gün içindeki yorgunluk hissini hafifletir.'
+          ],
+          steps: [
+            'Bacaklarınızı öne uzatarak oturun; dizlerinizi gerekirse hafifçe bükün.',
+            'Nefes alırken kollarınızı yukarı kaldırıp omurgayı uzatın.',
+            'Nefes verirken belden değil kalça ekleminden öne doğru katlanın.',
+            'Ellerinizi kaval kemiği, ayak bileği veya ayaklarınıza yerleştirip gevşeyin.'
+          ],
+          breath: 'Her nefes alışta sırtı uzatın, her nefes verişte biraz daha yumuşayın.',
+          caution: 'Bel fıtığınız varsa öne çok katlanmadan sırtınızı düz tutarak uygulayın.'
+        },
+        {
+          id: 'p14',
+          name: 'Bacaklar Duvarda',
+          sanskrit: 'Viparita Karani',
+          emoji: '✨',
+          category: 'Stres & Uyku',
+          level: 'Başlangıç',
+          durationSec: 90,
+          focus: 'Uyku & Şişlik Azaltma',
+          benefits: [
+            'Gün sonunda yorulan ve şişen bacaklarda kan dolaşımını rahatlatır.',
+            'Sinir sistemini hızla dinlenme moduna geçirir.',
+            'Uyku öncesi rutini için en etkili ve zahmetsiz pozlardan biridir.'
+          ],
+          steps: [
+            'Bir duvarın kenarına yan oturup sırtüstü yatarken bacaklarınızı yukarı duvara uzatın.',
+            'Kalçanızı duvara rahat edebileceğiniz kadar yaklaştırın; beliniz rahat olsun.',
+            'Kollarınızı iki yana açıp avuç içlerinizi tavana çevirin.',
+            'Gözlerinizi kapatıp sadece nefesinizi izleyin.'
+          ],
+          breath: '4 saniyede alın, 6 saniyede yavaşça verin.',
+          caution: 'Göz tansiyonu (glokom) veya ileri derece tansiyon sorununuz varsa doktorunuza danışın.'
+        },
+        {
+          id: 'p15',
+          name: 'Tekne Pozu',
+          sanskrit: 'Navasana · Boat Pose',
+          emoji: '⛵',
+          category: 'Güç & Merkez',
+          level: 'Orta',
+          durationSec: 30,
+          focus: 'Karın & Merkez Gücü',
+          benefits: [
+            'Karın (core), sırt ve kalça fleksörlerini etkili şekilde güçlendirir.',
+            'Omurgayı destekleyerek duruşu sağlamlaştırır.',
+            'Denge ve iradeyi geliştirir.'
+          ],
+          steps: [
+            'Dizleriniz bükülü, ayaklarınız yerde oturun ve sırtınızı uzun tutun.',
+            'Gövdenizi hafifçe geriye yaslayıp ayaklarınızı yerden kaldırın (alt bacaklar yere paralel).',
+            'Kollarınızı öne uzatın; omuzları rahat ve göğsü açık tutun.',
+            'İleri seviyede bacaklarınızı düzleştirebilirsiniz.'
+          ],
+          breath: 'Kısa ve sığ yerine göğüs kafesine rahat nefesler alıp verin.',
+          caution: 'Beliniz yuvarlanıyorsa ayak parmak uçlarınızla yerden hafif destek alın.'
+        },
+        {
+          id: 'p16',
+          name: 'Ceset Pozu',
+          sanskrit: 'Savasana · Corpse Pose',
+          emoji: '☁️',
+          category: 'Dinlenme',
+          level: 'Başlangıç',
+          durationSec: 90,
+          focus: 'Derin Gevşeme',
+          benefits: [
+            'Tüm pratiğin bedene ve sinir sistemine yerleşmesini sağlar.',
+            'Kalp atışını yavaşlatıp stresi ve kas gerginliğini çözer.',
+            'Zihinsel berraklık ve huzur hissi verir.'
+          ],
+          steps: [
+            'Sırtüstü uzanın; ayaklarınızı mat genişliğinde serbest bırakın.',
+            'Kollarınız gövdenin iki yanında rahatça dursun, avuç içleri tavana baksın.',
+            'Gözlerinizi kapatın; çenenizi, alnınızı ve omuzlarınızı bilinçli olarak gevşetin.',
+            'Nefesinizi kontrol etmeye çalışmadan doğal akışında kalın.'
+          ],
+          breath: 'Doğal, zahmetsiz ve sakin nefes.',
+          caution: 'Belinizde boşluk hissederseniz dizlerinizin altına bir yastık koyabilirsiniz.'
+        },
+        {
+          id: 'p17',
+          name: 'Karga Pozu',
+          sanskrit: 'Bakasana · Crow Pose',
+          emoji: '🪶',
+          category: 'Denge & Odak',
+          level: 'Orta',
+          durationSec: 25,
+          focus: 'Kol Dengesi & Merkez',
+          benefits: [
+            'Kol, omuz, el bileği ve karın kaslarını aynı anda güçlendirir.',
+            'Denge, koordinasyon ve cesaret duygusunu geliştirir.',
+            'Zihni tek noktaya toplar.'
+          ],
+          steps: [
+            'Malasana (çömelme) pozisyonundan ellerinizi omuz genişliğinde mata sağlam yerleştirin.',
+            'Dizlerinizi üst kollarınıza (koltuk altlarına yakın) yaslayın.',
+            'Bakışlarınızı öne alın, ağırlığınızı yavaşça ellere verin ve ayakları sırayla yerden kaldırın.',
+            'Karın kaslarını aktif tutup sakin nefes alın.'
+          ],
+          breath: 'Bakış sabitken burundan kısa ama kontrollü nefes alın.',
+          caution: 'Önünüze düşme ihtimaline karşı başınızın önüne bir yastık koyun.'
+        },
+        {
+          id: 'p18',
+          name: 'Savaşçı III',
+          sanskrit: 'Virabhadrasana III',
+          emoji: '✈️',
+          category: 'Denge & Odak',
+          level: 'Orta',
+          durationSec: 30,
+          focus: 'Tam Vücut Denge',
+          benefits: [
+            'Tek bacak dengesini ve ayak bileği stabilitesini artırır.',
+            'Sırt, kalça ve arka bacak kaslarını güçlendirir.',
+            'Duruş kontrolünü ve zihinsel odaklanmayı destekler.'
+          ],
+          steps: [
+            'Dağ Pozu’ndan bir bacağınızı geriye uzatırken gövdenizi öne paralel şekilde indirin.',
+            'Kalçanızın iki yanını yere paralel tutun.',
+            'Kollarınızı öne, yana veya göğüs önünde birleştirerek tutabilirsiniz.',
+            'İki taraf için de tekrarlayın.'
+          ],
+          breath: 'Karnı hafifçe toparlayıp sabit ve uzun nefesler alın.',
+          caution: 'Denge için ellerinizle bir sandalyeden veya duvardan destek alabilirsiniz.'
+        },
+        {
+          id: 'p19',
+          name: 'Yarım Ay Pozu',
+          sanskrit: 'Ardha Chandrasana',
+          emoji: '🌓',
+          category: 'Denge & Odak',
+          level: 'Orta',
+          durationSec: 30,
+          focus: 'Yan Denge & Kalça',
+          benefits: [
+            'Kalça, uyluk ve omurgayı güçlendirip esnetir.',
+            'Dengeyi ve mekânsal farkındalığı geliştirir.',
+            'Yorgunluğu azaltıp canlanma hissi verir.'
+          ],
+          steps: [
+            'Üçgen Pozu’ndan öndeki elinizi ayağınızın yaklaşık bir karış önüne (veya bloğa) koyun.',
+            'Arka bacağı yerden kaldırıp kalçayı yan duvara açın.',
+            'Üstteki kolu tavana uzatın; bakışınız yere veya yana olabilir.',
+            'İki tarafı da eşit süre uygulayın.'
+          ],
+          breath: 'Göğsü açarken nefes alın, yere basan ayakta köklendikçe verin.',
+          caution: 'Alt elin altına yoga bloğu koymak duruşu çok daha dengeli kılar.'
+        },
+        {
+          id: 'p20',
+          name: 'Deve Pozu',
+          sanskrit: 'Ustrasana · Camel Pose',
+          emoji: '🐪',
+          category: 'Bel & Omurga',
+          level: 'Orta',
+          durationSec: 30,
+          focus: 'Derin Göğüs Açıcı',
+          benefits: [
+            'Göğüs kafesini, omuzları ve ön vücudu derinlemesine açar.',
+            'Masa başında kapanan üst sırt duruşunu dengeler.',
+            'Enerji ve nefes kapasitesini artırır.'
+          ],
+          steps: [
+            'Dizleriniz kalça genişliğinde mat üzerinde dik durun.',
+            'Ellerinizi belinizin arkasına yerleştirip göğsünüzü tavana doğru yükseltin.',
+            'Hazırsanız ellerinizi topuklarınıza uzatın; kalçanız dizlerin üzerinde kalsın.',
+            'Çıkmadan önce çenenizi göğse yaklaştırıp yavaşça doğrulun.'
+          ],
+          breath: 'Göğüs kafesine geniş ve yumuşak nefesler alın.',
+          caution: 'Bel hassasiyeti varsa eller belde kalmalı, topuklara inmeyin.'
+        },
+        {
+          id: 'p21',
+          name: 'Kertenkele Pozu',
+          sanskrit: 'Utthan Pristhasana',
+          emoji: '🦎',
+          category: 'Kalça & Esneme',
+          level: 'Orta',
+          durationSec: 45,
+          focus: 'Kalça Fleksör & Kasık',
+          benefits: [
+            'Kalça fleksörlerini, kasıkları ve uyluk önünü derinlemesine esnetir.',
+            'Uzun yürüyüş veya oturma sonrası bacak gerginliğini çözer.',
+            'Alt sırtı rahatlatır.'
+          ],
+          steps: [
+            'Sağ ayağınızı sağ elinizin dışına büyük bir adımla yerleştirin.',
+            'Sol dizinizi mata bırakıp bacağınızı geriye uzatın.',
+            'Ellerinizin veya dirseklerinizin üzerinde kalarak kalçanızı yumuşakça ağırlaştırın.',
+            'Diğer tarafı da uygulayın.'
+          ],
+          breath: 'Uzun ve sakin nefes verişlerle kalçayı rahat bırakın.',
+          caution: 'Arka dizin altına yumuşak bir battaniye koyabilirsiniz.'
+        },
+        {
+          id: 'p22',
+          name: 'Kelebek Pozu',
+          sanskrit: 'Baddha Konasana',
+          emoji: '🦋',
+          category: 'Kalça & Esneme',
+          level: 'Başlangıç',
+          durationSec: 60,
+          focus: 'İç Bacak & Kasık',
+          benefits: [
+            'İç uyluk, kasık ve kalça eklemlerini nazikçe açar.',
+            'Pelvik bölgedeki dolaşımı destekler.',
+            'Oturarak yapılan rahatlatıcı bir gevşeme pozudur.'
+          ],
+          steps: [
+            'Yere oturun, ayak tabanlarınızı birleştirin ve topuklarınızı kendinize yaklaştırın.',
+            'Dizlerinizi yanlara serbest bırakın; omurganızı dik tutun.',
+            'İsterseniz ellerinizle ayaklarınızı tutup gövdenizi hafifçe öne uzatın.',
+            'Sakin nefeslerle pozda kalın.'
+          ],
+          breath: 'Her nefes verişte dizlerin yer çekimine bıraktığı ağırlığı hissedin.',
+          caution: 'Dizleriniz yüksekte kalıyorsa her iki dizin altına yastık yerleştirin.'
+        },
+        {
+          id: 'p23',
+          name: 'Çelenk (Squat) Pozu',
+          sanskrit: 'Malasana · Garland Pose',
+          emoji: '🪴',
+          category: 'Kalça & Esneme',
+          level: 'Başlangıç',
+          durationSec: 45,
+          focus: 'Kalça, Bel & Sindirim',
+          benefits: [
+            'Kalça, kasık ve ayak bileği hareketliliğini artırır.',
+            'Alt sırtı esnetir ve sindirim sistemini destekler.',
+            'Günlük oturma alışkanlığına karşı eklemleri canlı tutar.'
+          ],
+          steps: [
+            'Ayaklarınızı mat genişliğinde, parmak uçları hafif dışa dönük yerleştirin.',
+            'Kalçanızı yere doğru indirerek derin bir çömelme pozisyonuna gelin.',
+            'Ellerinizi göğüs önünde birleştirip dirseklerinizle dizlerinizi nazikçe dışa itin.',
+            'Omurganızı uzun ve göğsünüzü açık tutun.'
+          ],
+          breath: 'Nefesi alt karına ve kalçaya doğru gönderin.',
+          caution: 'Topuklarınız yere değmiyorsa altlarına katlanmış bir mat veya havlu koyun.'
+        },
+        {
+          id: 'p24',
+          name: 'İğne Deliği Pozu',
+          sanskrit: 'Sucirandhrasana',
+          emoji: '🧵',
+          category: 'Kalça & Esneme',
+          level: 'Başlangıç',
+          durationSec: 60,
+          focus: 'Güvenli Kalça Açıcı',
+          benefits: [
+            'Kalça dışını ve piriformis kasını bel zorlanmadan açar.',
+            'Siyatik benzeri gerginlikleri hafifletmeye yardımcı olur.',
+            'Güvercin pozuna nazik ve diz dostu bir alternatiftir.'
+          ],
+          steps: [
+            'Sırtüstü uzanın, dizlerinizi büküp ayaklarınızı yere koyun.',
+            'Sağ ayak bileğinizi sol dizinizin üzerine yerleştirin.',
+            'Ellerinizi sol uyluğun arkasından kenetleyip bacaklarınızı göğsünüze yaklaştırın.',
+            'İki taraf için eşit süre uygulayın.'
+          ],
+          breath: 'Nefes verişlerde omuz ve çenenizi yumuşak tutun.',
+          caution: 'Baş ve omuzlarınız rahatça yerde kalsın; boynunuzu zorlamayın.'
+        },
+        {
+          id: 'p25',
+          name: 'Mutlu Bebek Pozu',
+          sanskrit: 'Ananda Balasana',
+          emoji: '😊',
+          category: 'Stres & Uyku',
+          level: 'Başlangıç',
+          durationSec: 60,
+          focus: 'Bel & Kalça Rahatlama',
+          benefits: [
+            'Alt sırtı ve sakrum bölgesini nazikçe rahatlatır.',
+            'Kalça içlerini ve arka bacakları esnetir.',
+            'Zihni gevşetip uykuya hazırlar.'
+          ],
+          steps: [
+            'Sırtüstü uzanıp dizlerinizi göğsünüze çekin.',
+            'Ayak tabanlarınız tavana baksın; ellerinizle ayaklarınızın dışından veya bileklerinizden tutun.',
+            'Dizlerinizi koltuk altlarınıza doğru yumuşakça çekin.',
+            'İsterseniz yavaşça sağa sola sallanın.'
+          ],
+          breath: 'Derin, yavaş ve rahatlatıcı karın nefesi.',
+          caution: 'Kuyruk sokumunuz yerden çok kalkıyorsa ellerinizi bileklerde veya arka bacakta tutun.'
+        },
+        {
+          id: 'p26',
+          name: 'Yatarak Omurga Burgusu',
+          sanskrit: 'Supta Matsyendrasana',
+          emoji: '🌀',
+          category: 'Bel & Omurga',
+          level: 'Başlangıç',
+          durationSec: 60,
+          focus: 'Bel & Sırt Gevşetme',
+          benefits: [
+            'Omurgayı nazikçe döndürerek bel ve sırt tutukluğunu giderir.',
+            'Sindirim sistemini masaj etkisiyle destekler.',
+            'Gün sonunda bedeni ve zihni sakinleştirir.'
+          ],
+          steps: [
+            'Sırtüstü uzanın; dizlerinizi büküp göğsünüze çekin.',
+            'Kollarınızı iki yana T şeklinde açın.',
+            'Dizlerinizi nefes verirken sağa bırakın; bakışınızı sola çevirin.',
+            'Omuzlarınızı yerde tutup iki taraf için de uygulayın.'
+          ],
+          breath: 'Nefes alırken gövdeyi uzatın, verirken omuzları yere ağırlaştırın.',
+          caution: 'Dizleriniz yere ulaşmıyorsa altına yastık koyabilirsiniz.'
+        },
+        {
+          id: 'p27',
+          name: 'Oturarak Omurga Burgusu',
+          sanskrit: 'Ardha Matsyendrasana',
+          emoji: '🔁',
+          category: 'Bel & Omurga',
+          level: 'Başlangıç',
+          durationSec: 45,
+          focus: 'Omurga Esnekliği',
+          benefits: [
+            'Göğüs ve sırt omurlarındaki sertliği azaltır.',
+            'Omuz ve boyun hareketliliğini destekler.',
+            'Sindirim ve duruş sağlığına katkı sağlar.'
+          ],
+          steps: [
+            'Bacaklarınızı öne uzatarak oturun; sağ dizinizi büküp ayağınızı sol bacağın dışına koyun.',
+            'Nefes alırken omurgayı yukarı uzatın.',
+            'Nefes verirken gövdenizi sağa çevirin ve sol dirseğinizle sağ dizinizi nazikçe sarın.',
+            'Diğer taraf için tekrarlayın.'
+          ],
+          breath: 'Her nefes alışta dikleşin, her verişte hafifçe daha fazla dönün.',
+          caution: 'Dönüşü zorlamayın; belden değil göğüs kafesinden dönün.'
+        },
+        {
+          id: 'p28',
+          name: 'Plank (Tahta) Pozu',
+          sanskrit: 'Phalakasana · Plank Pose',
+          emoji: '🧱',
+          category: 'Güç & Merkez',
+          level: 'Başlangıç',
+          durationSec: 45,
+          focus: 'Core & Kol Gücü',
+          benefits: [
+            'Karın, bel, omuz ve kol kaslarını dengeli şekilde güçlendirir.',
+            'Omurgayı koruyan derin merkez kaslarını aktive eder.',
+            'Duruş ve dayanıklılığı artırır.'
+          ],
+          steps: [
+            'Eller omuzların tam altında, parmaklar geniş açık olsun.',
+            'Bacaklarınızı geriye uzatıp başınızdan topuklarınıza düz bir çizgi oluşturun.',
+            'Karnınızı içeri ve yukarı toparlayın; kalçanın sarkmamasına dikkat edin.',
+            'Boynunuzu uzun tutup düzenli nefes alın.'
+          ],
+          breath: 'Kesik kesik değil, düzenli ve sakin nefes alın.',
+          caution: 'Bilek ağrısında ön kollarınızın üzerinde (dirsek plank) uygulayabilirsiniz.'
+        },
+        {
+          id: 'p29',
+          name: 'Yan Plank',
+          sanskrit: 'Vasisthasana · Side Plank',
+          emoji: '📏',
+          category: 'Güç & Merkez',
+          level: 'Orta',
+          durationSec: 30,
+          focus: 'Yan Karın & Omuz',
+          benefits: [
+            'Yan karın (oblik) kaslarını ve omuz stabilitesini güçlendirir.',
+            'El bileği ve merkez dengesini geliştirir.',
+            'Vücut koordinasyonunu destekler.'
+          ],
+          steps: [
+            'Plank pozisyonundan ağırlığınızı sağ elinize ve sağ ayağınızın dış kenarına verin.',
+            'Sol ayağınızı sağ ayağın üzerine yerleştirin (kolaylaştırmak için alt dizi yere koyun).',
+            'Kalçanızı yukarı kaldırıp sol kolu tavana uzatın.',
+            'İki taraf için de tekrarlayın.'
+          ],
+          breath: 'Kalçayı yüksek tutarken ritmik nefes alın.',
+          caution: 'Omuz hassasiyetinde dirsek üzerinde yan plank tercih edin.'
+        },
+        {
+          id: 'p30',
+          name: 'Dört Uzuv Sopası',
+          sanskrit: 'Chaturanga Dandasana',
+          emoji: '💪',
+          category: 'Güç & Merkez',
+          level: 'Orta',
+          durationSec: 20,
+          focus: 'Üst Vücut Gücü',
+          benefits: [
+            'Triceps, göğüs, omuz ve karın kaslarını yoğun şekilde çalıştırır.',
+            'Güneşe Selam akışlarında güçlü ve kontrollü geçiş sağlar.',
+            'Bilek ve merkez dayanıklılığını artırır.'
+          ],
+          steps: [
+            'Plank pozisyonundan omuzlarınızı hafifçe el bileklerinin önüne taşıyın.',
+            'Dirseklerinizi gövdeye yakın tutarak 90° büküp yarı yola inin.',
+            'Gövde düz bir çizgi hâlinde kalsın; karnı sıkı tutun.',
+            'Zorlanırsanız dizlerinizi mata koyarak uygulayın.'
+          ],
+          breath: 'Nefes verirken kontrollü şekilde alçalın.',
+          caution: 'Omuzların dirseklerin altına düşmemesine özen gösterin.'
+        },
+        {
+          id: 'p31',
+          name: 'Yukarı Bakan Köpek',
+          sanskrit: 'Urdhva Mukha Svanasana',
+          emoji: '☀️',
+          category: 'Bel & Omurga',
+          level: 'Orta',
+          durationSec: 30,
+          focus: 'Göğüs & Sırt Açma',
+          benefits: [
+            'Göğüs kafesini, omuzları ve karın ön duvarını güçlü şekilde açar.',
+            'Omurgayı canlandırır ve postürü düzeltmeye yardım eder.',
+            'Kol ve sırt kaslarını güçlendirir.'
+          ],
+          steps: [
+            'Yüzüstü pozisyondan ellerinizi kaburgalarınızın yanına yerleştirin.',
+            'Ayak üstlerinizi mata bastırarak kollarınızı düzleştirin.',
+            'Göğsünüzü ileri-yukarı açın; uyluk ve dizlerinizi yerden kaldırın.',
+            'Omuzlarınızı kulaklardan uzak tutun.'
+          ],
+          breath: 'Nefes alırken kalbi ileri uzatıp nefes verişte sırtı güçlü tutun.',
+          caution: 'Bel hassasiyetinde daha yumuşak olan Kobra pozunu tercih edin.'
+        },
+        {
+          id: 'p32',
+          name: 'Çekirge Pozu',
+          sanskrit: 'Salabhasana · Locust Pose',
+          emoji: '🦗',
+          category: 'Bel & Omurga',
+          level: 'Başlangıç',
+          durationSec: 30,
+          focus: 'Sırt & Bel Güçlendirme',
+          benefits: [
+            'Alt ve üst sırt kaslarını güvenli şekilde güçlendirir.',
+            'Kalça ve arka bacak kaslarını aktive eder.',
+            'Kambur duruş eğilimine karşı sırtı destekler.'
+          ],
+          steps: [
+            'Yüzüstü uzanın, kollarınız gövdenin yanında avuç içleri aşağı baksın.',
+            'Nefes alırken göğsünüzü, kollarınızı ve bacaklarınızı aynı anda hafifçe yerden kaldırın.',
+            'Boynunuzu uzun tutup bakışlarınızı mata yakın tutun.',
+            'Birkaç nefes sonra yavaşça yere bırakın.'
+          ],
+          breath: 'Sırt kasları çalışırken nefesinizi tutmayın.',
+          caution: 'Karında baskı hissederseniz gövdenin altına ince bir battaniye koyabilirsiniz.'
+        },
+        {
+          id: 'p33',
+          name: 'Yay Pozu',
+          sanskrit: 'Dhanurasana · Bow Pose',
+          emoji: '🏹',
+          category: 'Bel & Omurga',
+          level: 'Orta',
+          durationSec: 30,
+          focus: 'Ön Vücut Esneme',
+          benefits: [
+            'Göğüs, omuz, karın ve uyluk önünü aynı anda açar.',
+            'Sırt kaslarını güçlendirip enerji verir.',
+            'Sindirim ve duruşu destekler.'
+          ],
+          steps: [
+            'Yüzüstü uzanın, dizlerinizi büküp ellerinizle ayak bileklerinizi dıştan tutun.',
+            'Nefes alırken ayaklarınızı geriye ve yukarı iterek göğsünüzü yerden kaldırın.',
+            'Omuzlarınızı geride ve boynunuzu rahat tutun.',
+            'Nefes verirken kontrollü şekilde yere dönün.'
+          ],
+          breath: 'Göğüs kafesine kısa ama derin nefesler alın.',
+          caution: 'Bel fıtığı veya ciddi bel ağrısında bu poz yerine Çekirge pozunu uygulayın.'
+        },
+        {
+          id: 'p34',
+          name: 'Kartal Pozu',
+          sanskrit: 'Garudasana · Eagle Pose',
+          emoji: '🦅',
+          category: 'Denge & Odak',
+          level: 'Orta',
+          durationSec: 30,
+          focus: 'Denge & Omuz Açma',
+          benefits: [
+            'Kürek kemikleri arasındaki gerginliği ve üst sırtı açar.',
+            'Bacak dengesini, odaklanmayı ve koordinasyonu güçlendirir.',
+            'Ayak bileği ve diz stabilitesini destekler.'
+          ],
+          steps: [
+            'Dizlerinizi hafifçe bükün; sağ bacağınızı sol bacağınızın üzerine sarın.',
+            'Ellerinizde sağ kolu sol kolun altından geçirip avuç içlerinizi birleştirmeye çalışın.',
+            'Dirseklerinizi omuz hizasına kaldırıp yüzünüzden hafifçe uzaklaştırın.',
+            'İki taraf için eşit süre uygulayın.'
+          ],
+          breath: 'Nefesi sırtınıza ve kürek kemikleri arasına doğru genişletin.',
+          caution: 'Ayağınız baldırın arkasına yetişmiyorsa parmak ucunu yere hafifçe değdirin.'
+        },
+        {
+          id: 'p35',
+          name: 'Geniş Bacaklı Öne Eğilme',
+          sanskrit: 'Prasarita Padottanasana',
+          emoji: '🌾',
+          category: 'Kalça & Esneme',
+          level: 'Başlangıç',
+          durationSec: 45,
+          focus: 'İç & Arka Bacak',
+          benefits: [
+            'İç bacak, arka bacak ve omurgayı ferahlatıcı şekilde esnetir.',
+            'Başı aşağı alarak zihni sakinleştirir ve gerginliği alır.',
+            'Hafif ters duruş etkisiyle yorgunluğu azaltır.'
+          ],
+          steps: [
+            'Ayaklarınızı geniş açın, ayak parmaklarınız düz ileri baksın.',
+            'Elleriniz kalçadayken göğsü açıp nefes alın.',
+            'Nefes verirken kalça ekleminden öne eğilip ellerinizi yere veya bloklara yerleştirin.',
+            'Boynunuzu ve başınızı tamamen serbest bırakın.'
+          ],
+          breath: 'Her nefes verişte sırtın uzayıp gevşemesine izin verin.',
+          caution: 'Kalkarken baş dönmesini önlemek için önce yarı yola gelip 1 nefes bekleyin.'
+        },
+        {
+          id: 'p36',
+          name: 'Piramit Pozu',
+          sanskrit: 'Parsvottanasana · Pyramid Pose',
+          emoji: '🔺',
+          category: 'Kalça & Esneme',
+          level: 'Orta',
+          durationSec: 45,
+          focus: 'Hamstring Esneme',
+          benefits: [
+            'Arka bacak (hamstring) ve baldır kaslarını derinlemesine uzatır.',
+            'Denge ve kalça hizalamasını geliştirir.',
+            'Sırtı rahatlatıp odaklanmayı artırır.'
+          ],
+          steps: [
+            'Ayaklarınızı yaklaşık 1 metre mesafeyle öne-arkaya yerleştirin; kalçanız düz ileri baksın.',
+            'Nefes alırken omurgayı uzatın.',
+            'Nefes verirken düz bir sırtla ön bacağın üzerine doğru öne eğilin.',
+            'Ellerinizi kaval kemiğine, bloklara veya yere koyun; iki tarafı da uygulayın.'
+          ],
+          breath: 'Ön bacağın arkasını gevşetmek için uzun nefes verişler yapın.',
+          caution: 'Ön dizinizi kilitli tutmak yerine mikro bükülü bırakabilirsiniz.'
+        },
+        {
+          id: 'p37',
+          name: 'Ayakta Öne Eğilme',
+          sanskrit: 'Uttanasana · Standing Forward Fold',
+          emoji: '🍃',
+          category: 'Stres & Uyku',
+          level: 'Başlangıç',
+          durationSec: 45,
+          focus: 'Stres Azaltma & Esneme',
+          benefits: [
+            'Omurgayı ve boynu yer çekimi yardımıyla rahatlatır.',
+            'Arka bacak ve bel kaslarını esnetir.',
+            'Zihni yatıştırıp gün içi stresi hafifletir.'
+          ],
+          steps: [
+            'Ayaklarınız kalça genişliğinde durun; dizlerinizi hafifçe bükün.',
+            'Kalça ekleminden öne doğru katlanıp gövdenizi uyluklarınıza yaklaştırın.',
+            'Karşılıklı dirseklerinizi tutup başınızı serbest bırakın.',
+            'İsterseniz nazikçe sağa sola salının.'
+          ],
+          breath: 'Derin burun nefesi alın, ağızdan rahatlayarak verin.',
+          caution: 'Kalkarken belinizi korumak için omurganızı yavaşça yuvarlayarak doğrulun.'
+        },
+        {
+          id: 'p38',
+          name: 'Yarım Öne Eğilme',
+          sanskrit: 'Ardha Uttanasana',
+          emoji: '📐',
+          category: 'Bel & Omurga',
+          level: 'Başlangıç',
+          durationSec: 25,
+          focus: 'Omurga Uzatma',
+          benefits: [
+            'Omurgayı düzleştirip sırt kaslarını uyandırır.',
+            'Arka bacak kaslarını kontrollü şekilde esnetir.',
+            'Öne eğilme geçişlerinde beli korur.'
+          ],
+          steps: [
+            'Ayakta Öne Eğilme’den ellerinizi kaval kemiklerinize veya uyluklarınıza getirin.',
+            'Nefes alırken göğsünüzü ileri açıp sırtınızı masa gibi düzleştirin.',
+            'Boynunuzu omurganın devamı olarak uzun tutun.',
+            'Omuzlarınızı geriye doğru toplayın.'
+          ],
+          breath: 'Nefes alırken başın tepesinden ileri doğru uzayın.',
+          caution: 'Sırtınız yuvarlanıyorsa ellerinizi dizlerin biraz yukarısına alın.'
+        },
+        {
+          id: 'p39',
+          name: 'Sfenks Pozu',
+          sanskrit: 'Salamba Bhujangasana',
+          emoji: '🦁',
+          category: 'Bel & Omurga',
+          level: 'Başlangıç',
+          durationSec: 60,
+          focus: 'Nazik Bel Açıcı',
+          benefits: [
+            'Kobra pozundan daha yumuşak şekilde beli ve göğsü açar.',
+            'Masa başı kamburluğunu dengelemek için idealdir.',
+            'Boyun ve omuzlarda gerginliği azaltır.'
+          ],
+          steps: [
+            'Yüzüstü uzanın, dirseklerinizi omuzlarınızın tam altına yerleştirin.',
+            'Ön kollarınızı paralel ve avuç içlerinizi matta tutun.',
+            'Ön kollarla yere hafifçe bastırıp göğsünüzü ileri ve yukarı açın.',
+            'Kalçalarınızı ve bacaklarınızı rahat bırakın.'
+          ],
+          breath: 'Göğsü açarak yumuşak ve uzun nefesler alın.',
+          caution: 'Belde sıkışma olursa dirsekleri biraz daha öne kaydırın.'
+        },
+        {
+          id: 'p40',
+          name: 'Yunus Pozu',
+          sanskrit: 'Ardha Pincha Mayurasana',
+          emoji: '🐬',
+          category: 'Güç & Merkez',
+          level: 'Orta',
+          durationSec: 35,
+          focus: 'Omuz Gücü & Esneme',
+          benefits: [
+            'Omuzları, kolları ve üst sırtı bileklere yük bindirmeden güçlendirir.',
+            'Arka bacakları ve baldırları esnetir.',
+            'Ters duruşlara güvenli hazırlık sağlar.'
+          ],
+          steps: [
+            'Ön kollarınızı omuz genişliğinde mata koyup ellerinizi düz veya kenetli tutun.',
+            'Parmak uçlarınızı takıp kalçanızı Aşağı Bakan Köpek gibi yukarı itin.',
+            'Dizlerinizi hafif bükülü tutup omuzlarınızı kulaklardan uzaklaştırın.',
+            'Başınızı kollar arasında serbest bırakın.'
+          ],
+          breath: 'Nefes verişlerde göğsü uyluklara doğru yumuşakça uzatın.',
+          caution: 'Omuz sakatlığınız varsa süreyi kısa tutun.'
+        }
+      ];
+
+      const ROUTINES = [
+        {
+          id: 'rt1',
+          title: 'Sabah Uyanış Akışı',
+          subtitle: 'Güne enerjik ve esnek başla',
+          emoji: '🌅',
+          color: 'from-[#d97757] to-[#b5654d]',
+          steps: [
+            { poseId: 'p1', sec: 45 },
+            { poseId: 'p4', sec: 60 },
+            { poseId: 'p3', sec: 45 },
+            { poseId: 'p6', sec: 45 },
+            { poseId: 'p8', sec: 45 }
+          ]
+        },
+        {
+          id: 'rt2',
+          title: 'Masa Başı Bel Rahatlatma',
+          subtitle: 'Boyun, omuz ve bel gerginliğini çöz',
+          emoji: '🌿',
+          color: 'from-[#2d4f43] to-[#3f6f5e]',
+          steps: [
+            { poseId: 'p2', sec: 60 },
+            { poseId: 'p4', sec: 60 },
+            { poseId: 'p5', sec: 40 },
+            { poseId: 'p10', sec: 45 },
+            { poseId: 'p11', sec: 60 }
+          ]
+        },
+        {
+          id: 'rt3',
+          title: 'Uykuya Hazırlık',
+          subtitle: 'Zihni sakinleştir, derin dinlen',
+          emoji: '🌙',
+          color: 'from-[#364152] to-[#1e293b]',
+          steps: [
+            { poseId: 'p2', sec: 60 },
+            { poseId: 'p13', sec: 60 },
+            { poseId: 'p14', sec: 90 },
+            { poseId: 'p16', sec: 90 }
+          ]
+        }
+      ];
+
+      // 40 yoga pozu için minimalist vektör yapılış çizimleri
+      // Koordinat alanı: viewBox="0 0 160 100" | Mat çizgisi: y=86
+      const POSE_FIGURES = {
+        // [head cx, head cy, ...limb polylines]
+        p1:  { h: [80,18], l: ['M80,25 L80,52', 'M80,52 L77,85', 'M80,52 L83,85', 'M80,30 L72,54', 'M80,30 L88,54'] }, // Dağ
+        p2:  { h: [104,72], l: ['M44,82 L68,78 L98,74', 'M44,82 L38,85 L62,85', 'M95,74 L126,84'] }, // Çocuk
+        p3:  { h: [97,62], l: ['M52,85 L80,34 L106,70 L118,85', 'M80,34 L94,55'] }, // Aşağı Bakan Köpek
+        p4:  { h: [112,48], l: ['M50,85 L50,58 L76,47 L106,54', 'M106,54 L106,85', 'M32,85 L50,85'] }, // Kedi-İnek
+        p5:  { h: [112,44], l: ['M30,85 L72,85 L94,76 L108,52', 'M96,68 L96,85'] }, // Kobra
+        p6:  { h: [82,22], l: ['M82,29 L82,54', 'M82,54 L52,85', 'M82,54 L104,64 L104,85', 'M82,34 L82,10', 'M82,34 L88,10'] }, // Savaşçı I
+        p7:  { h: [80,24], l: ['M80,31 L80,55', 'M80,55 L46,85', 'M80,55 L108,65 L108,85', 'M46,38 L114,38'] }, // Savaşçı II
+        p8:  { h: [80,18], l: ['M80,25 L80,54', 'M80,54 L80,85', 'M80,54 L96,64 L82,70', 'M80,32 L70,12', 'M80,32 L90,12'] }, // Ağaç
+        p9:  { h: [108,44], l: ['M48,85 L76,50 L106,85', 'M76,50 L102,46', 'M96,47 L96,18', 'M96,47 L100,82'] }, // Üçgen
+        p10: { h: [118,78], l: ['M42,85 L52,60 L78,56 L108,78', 'M78,60 L110,84'] }, // Köprü
+        p11: { h: [100,38], l: ['M30,85 L84,82 L106,82', 'M84,82 L110,84 L88,85', 'M84,80 L98,46', 'M94,60 L96,85'] }, // Güvercin
+        p12: { h: [94,26], l: ['M92,33 L76,56 L92,66 L82,85', 'M86,38 L114,18'] }, // Sandalye
+        p13: { h: [98,64], l: ['M52,85 L118,85', 'M52,85 L92,66', 'M90,67 L116,80'] }, // Oturarak Öne Eğilme
+        p14: { h: [42,78], l: ['M48,80 L98,80', 'M98,80 L98,18', 'M102,80 L102,18', 'M68,80 L48,84'] }, // Bacaklar Duvarda
+        p15: { h: [58,34], l: ['M62,41 L82,78 L116,38', 'M70,56 L104,50'] }, // Tekne
+        p16: { h: [34,78], l: ['M42,80 L92,80 L130,84', 'M60,80 L84,84'] }, // Ceset
+        p17: { h: [112,50], l: ['M76,85 L82,62 L104,54', 'M76,68 L54,60 L48,66', 'M80,62 L62,72'] }, // Karga
+        p18: { h: [116,42], l: ['M36,44 L80,44 L108,44', 'M80,44 L80,85', 'M104,44 L132,42'] }, // Savaşçı III
+        p19: { h: [108,38], l: ['M38,44 L76,46 L100,42', 'M76,46 L76,85', 'M94,44 L94,85', 'M94,44 L94,14'] }, // Yarım Ay
+        p20: { h: [64,34], l: ['M52,85 L80,85 L80,58 L68,40', 'M74,48 L56,84'] }, // Deve
+        p21: { h: [108,52], l: ['M34,85 L72,82 L102,58', 'M92,66 L106,85', 'M96,60 L92,85'] }, // Kertenkele
+        p22: { h: [80,28], l: ['M80,35 L80,76', 'M80,76 L56,84 L76,84', 'M80,76 L104,84 L84,84', 'M80,44 L74,78', 'M80,44 L86,78'] }, // Kelebek
+        p23: { h: [80,34], l: ['M80,41 L80,74', 'M80,74 L58,66 L58,85', 'M80,74 L102,66 L102,85', 'M80,48 L66,60 L80,56', 'M80,48 L94,60 L80,56'] }, // Malasana
+        p24: { h: [42,78], l: ['M48,80 L88,80', 'M88,80 L108,56 L122,84', 'M88,80 L96,46 L112,58', 'M68,80 L100,66'] }, // İğne Deliği
+        p25: { h: [42,78], l: ['M48,80 L86,80', 'M86,80 L104,52 L114,34', 'M86,80 L96,52 L104,34', 'M64,80 L108,36'] }, // Mutlu Bebek
+        p26: { h: [52,78], l: ['M58,80 L94,80', 'M94,80 L108,68 L116,84', 'M94,80 L114,74 L122,84', 'M72,80 L50,84'] }, // Yatarak Burgu
+        p27: { h: [80,26], l: ['M80,33 L80,78', 'M80,78 L108,84', 'M80,78 L72,56 L64,85', 'M80,42 L98,60', 'M80,42 L68,58'] }, // Oturarak Burgu
+        p28: { h: [114,50], l: ['M36,80 L106,54', 'M102,56 L102,85', 'M36,80 L36,85'] }, // Plank
+        p29: { h: [108,36], l: ['M38,82 L102,42', 'M88,52 L88,85', 'M88,52 L88,16'] }, // Yan Plank
+        p30: { h: [116,66], l: ['M34,76 L108,68', 'M94,70 L94,85 L102,85'] }, // Chaturanga
+        p31: { h: [116,38], l: ['M34,82 L64,82 L94,68 L110,46', 'M98,60 L98,85'] }, // Yukarı Bakan Köpek
+        p32: { h: [116,64], l: ['M34,68 L74,82 L108,68', 'M92,76 L62,72'] }, // Çekirge
+        p33: { h: [112,48], l: ['M48,54 L66,80 L94,80 L108,56', 'M48,54 L54,32', 'M98,66 L54,34'] }, // Yay
+        p34: { h: [80,20], l: ['M80,27 L80,54', 'M80,54 L74,70 L82,85', 'M80,54 L88,68 L76,82', 'M80,34 L94,38 L86,24'] }, // Kartal
+        p35: { h: [80,76], l: ['M42,85 L80,38 L118,85', 'M80,38 L80,68', 'M80,58 L64,85', 'M80,58 L96,85'] }, // Geniş Bacaklı Öne Eğilme
+        p36: { h: [108,56], l: ['M52,85 L76,48 L104,85', 'M76,48 L104,58', 'M96,55 L100,85'] }, // Piramit
+        p37: { h: [94,68], l: ['M76,85 L76,44', 'M76,44 L92,64', 'M88,58 L84,84'] }, // Ayakta Öne Eğilme
+        p38: { h: [112,44], l: ['M72,85 L72,46', 'M72,46 L104,46', 'M96,46 L74,66'] }, // Yarım Öne Eğilme
+        p39: { h: [112,50], l: ['M30,85 L78,85 L102,78 L108,58', 'M100,72 L100,85 L118,85'] }, // Sfenks
+        p40: { h: [96,68], l: ['M48,85 L78,38 L102,68 L102,85 L118,85'] } // Yunus
+      };
+
+      function getPoseSvg(poseId, className = 'w-full h-full') {
+        const fig = POSE_FIGURES[poseId] || POSE_FIGURES.p1;
+        const paths = fig.l
+          .map(
+            (d) =>
+              `<path d="${d}" fill="none" stroke="#2d4f43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />`
+          )
+          .join('');
+        return `
+          <svg viewBox="0 0 160 100" class="${className}" aria-hidden="true">
+            <rect x="0" y="0" width="160" height="100" rx="14" fill="#eef4f0" />
+            <line x1="18" y1="86" x2="142" y2="86" stroke="#c3d3c8" stroke-width="3.5" stroke-linecap="round" />
+            ${paths}
+            <circle cx="${fig.h[0]}" cy="${fig.h[1]}" r="6.5" fill="#b5654d" />
+          </svg>
+        `;
+      }
+
+      function escapeHtml(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { favorites: [], completed: 0 };
+          const p = JSON.parse(raw);
+          return {
+            favorites: Array.isArray(p.favorites) ? p.favorites : [],
+            completed: Number(p.completed) || 0
+          };
+        } catch (e) {
+          return { favorites: [], completed: 0 };
+        }
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ favorites: state.favorites, completed: state.completed }));
+        } catch (e) {}
+      }
+
+      const saved = loadSaved();
+      const state = {
+        tab: 'poses', // 'poses' | 'routines' | 'favorites'
+        category: 'Tümü',
+        level: '',
+        search: '',
+        favorites: saved.favorites,
+        completed: saved.completed,
+        activePoseId: null,
+        poseTimerSec: 45,
+        poseTimerInit: 45,
+        poseTimerRunning: false,
+        poseTimerInterval: null,
+        activeRoutine: null,
+        rtIndex: 0,
+        rtSec: 45,
+        rtRunning: false,
+        rtInterval: null
+      };
+
+      const els = {
+        filterSection: document.getElementById('filterSection'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        levelSelect: document.getElementById('levelSelect'),
+        categoryChips: document.getElementById('categoryChips'),
+        mainContent: document.getElementById('mainContent'),
+        completedCount: document.getElementById('completedCount'),
+        deskFavBadge: document.getElementById('deskFavBadge'),
+        mobFavBadge: document.getElementById('mobFavBadge'),
+        detailOverlay: document.getElementById('detailOverlay'),
+        dCategoryBadge: document.getElementById('dCategoryBadge'),
+        dFavBtn: document.getElementById('dFavBtn'),
+        closeDetailBtn: document.getElementById('closeDetailBtn'),
+        dIcon: document.getElementById('dIcon'),
+        dName: document.getElementById('dName'),
+        dSanskrit: document.getElementById('dSanskrit'),
+        detailBody: document.getElementById('detailBody'),
+        dPoseTimerText: document.getElementById('dPoseTimerText'),
+        dTimerResetBtn: document.getElementById('dTimerResetBtn'),
+        dTimerToggleBtn: document.getElementById('dTimerToggleBtn'),
+        routineOverlay: document.getElementById('routineOverlay'),
+        rtTitle: document.getElementById('rtTitle'),
+        closeRoutineBtn: document.getElementById('closeRoutineBtn'),
+        rtProgressBar: document.getElementById('rtProgressBar'),
+        rtStepLabel: document.getElementById('rtStepLabel'),
+        rtPoseIcon: document.getElementById('rtPoseIcon'),
+        rtPoseName: document.getElementById('rtPoseName'),
+        rtPoseCue: document.getElementById('rtPoseCue'),
+        rtTimer: document.getElementById('rtTimer'),
+        rtPrevBtn: document.getElementById('rtPrevBtn'),
+        rtToggleBtn: document.getElementById('rtToggleBtn'),
+        rtNextBtn: document.getElementById('rtNextBtn'),
+        toastContainer: document.getElementById('toastContainer')
+      };
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function fmtSec(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function showToast(msg) {
+        const el = document.createElement('div');
+        el.className = 'rounded-xl bg-[#1e2923] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition-all duration-200';
+        el.textContent = msg;
+        els.toastContainer.appendChild(el);
+        setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => el.remove(), 220);
+        }, 2500);
+      }
+
+      function playGentleBell() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(528, ctx.currentTime);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.0);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 1.05);
+        } catch (e) {}
+      }
+
+      function isFav(id) {
+        return state.favorites.includes(id);
+      }
+
+      function toggleFav(id) {
+        if (isFav(id)) {
+          state.favorites = state.favorites.filter((x) => x !== id);
+          showToast('Favorilerden çıkarıldı.');
+        } else {
+          state.favorites.push(id);
+          showToast('Favorilere eklendi.');
+        }
+        saveData();
+        render();
+      }
+
+      function syncUI() {
+        els.completedCount.textContent = String(state.completed);
+        const fc = state.favorites.length;
+        [els.deskFavBadge, els.mobFavBadge].forEach((b) => {
+          if (fc > 0) {
+            b.textContent = String(fc);
+            b.classList.remove('hidden');
+          } else {
+            b.classList.add('hidden');
+          }
+        });
+
+        document.querySelectorAll('.desk-tab').forEach((btn) => {
+          const active = btn.dataset.tab === state.tab;
+          btn.className = `desk-tab inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            active ? 'bg-white text-[#1e2923] shadow-sm' : 'text-[#52665c] hover:text-[#1e2923]'
+          }`;
+        });
+
+        document.querySelectorAll('.mob-tab').forEach((btn) => {
+          const active = btn.dataset.tab === state.tab;
+          btn.className = `mob-tab relative flex flex-col items-center gap-0.5 rounded-xl px-4 py-1 text-[11px] font-medium ${
+            active ? 'text-[#2d4f43] font-bold' : 'text-[#6b7f75]'
+          }`;
+        });
+
+        els.filterSection.classList.toggle('hidden', state.tab === 'routines');
+        els.clearSearchBtn.classList.toggle('hidden', !state.search);
+      }
+
+      function renderChips() {
+        els.categoryChips.innerHTML = CATEGORIES.map((c) => {
+          const active = state.category === c;
+          return `
+            <button
+              type="button"
+              data-cat="${escapeHtml(c)}"
+              class="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                active
+                  ? 'bg-[#2d4f43] text-white shadow-sm'
+                  : 'border border-[#d7e0da] bg-white text-[#4f6359] hover:border-[#2d4f43]/40'
+              }"
+            >${escapeHtml(c)}</button>
+          `;
+        }).join('');
+      }
+
+      function getFilteredPoses() {
+        const q = state.search.trim().toLocaleLowerCase('tr-TR');
+        return POSES.filter((p) => {
+          if (state.tab === 'favorites' && !isFav(p.id)) return false;
+          if (state.category !== 'Tümü' && p.category !== state.category) return false;
+          if (state.level && p.level !== state.level) return false;
+          if (q) {
+            const hay = [p.name, p.sanskrit, p.category, p.focus, ...p.benefits, p.level]
+              .join(' ')
+              .toLocaleLowerCase('tr-TR');
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderPoses() {
+        const items = getFilteredPoses();
+        if (!items.length) {
+          return `
+            <div class="rounded-3xl border border-dashed border-[#cbd5cf] bg-white px-6 py-16 text-center">
+              <p class="text-3xl">🌿</p>
+              <h2 class="mt-3 text-sm font-bold text-[#1e2923]">${state.tab === 'favorites' ? 'Henüz favori pozunuz yok' : 'Eşleşen poz bulunamadı'}</h2>
+              <p class="mt-1 text-xs text-[#6b7f75]">Farklı bir ihtiyaç veya kategori seçerek tekrar deneyebilirsiniz.</p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            ${items
+              .map((p) => {
+                const fav = isFav(p.id);
+                const levelCls = p.level === 'Orta' ? 'bg-[#f8ebe6] text-[#9b4e38]' : 'bg-[#eaf2ed] text-[#2d4f43]';
+                return `
+                  <article
+                    data-open-pose="${escapeHtml(p.id)}"
+                    class="group flex cursor-pointer flex-col rounded-3xl border border-[#dfe6e0] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#b9cbc0] hover:shadow-md"
+                  >
+                    <div class="relative overflow-hidden rounded-2xl bg-[#eef4f0]">
+                      <div class="h-32 w-full">
+                        ${getPoseSvg(p.id, 'h-full w-full')}
+                      </div>
+                      <span class="absolute left-2.5 top-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold shadow-sm ${levelCls}">${escapeHtml(p.level)}</span>
+                      <button
+                        type="button"
+                        data-fav="${escapeHtml(p.id)}"
+                        class="absolute right-2 top-2 rounded-full bg-white/85 p-1.5 shadow-sm backdrop-blur transition hover:bg-white"
+                        aria-label="Favori"
+                      >
+                        <i data-lucide="heart" class="h-4 w-4 ${fav ? 'fill-[#b5654d] text-[#b5654d]' : 'text-[#6c8075]'}"></i>
+                      </button>
+                    </div>
+
+                    <div class="mt-3.5">
+                      <h3 class="text-base font-extrabold text-[#1e2923] group-hover:text-[#2d4f43] transition">${escapeHtml(p.name)}</h3>
+                      <p class="text-[11px] font-medium text-[#70857a]">${escapeHtml(p.sanskrit)}</p>
+                    </div>
+
+                    <div class="mt-3 rounded-xl bg-[#f6f9f7] px-3 py-2 text-xs leading-relaxed text-[#384c42]">
+                      <span class="font-bold text-[#2d4f43]">Ne işe yarar:</span> ${escapeHtml(p.benefits[0])}
+                    </div>
+
+                    <div class="mt-auto pt-3.5 flex items-center justify-between text-[11px] font-semibold text-[#6b7f75]">
+                      <span class="inline-flex items-center gap-1">
+                        <i data-lucide="clock" class="h-3.5 w-3.5 text-[#b5654d]"></i>
+                        ${p.durationSec} sn
+                      </span>
+                      <span>${escapeHtml(p.category)}</span>
+                    </div>
+                  </article>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      function renderRoutines() {
+        return `
+          <div class="space-y-4">
+            <div class="px-1">
+              <h2 class="text-lg font-extrabold text-[#1e2923]">Hazır Mini Akışlar</h2>
+              <p class="text-xs text-[#6b7f75]">Süreli ve sesli uyarı eşliğinde adım adım uygulayabileceğiniz kısa seriler.</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+              ${ROUTINES.map((rt) => {
+                const totalSec = rt.steps.reduce((s, st) => s + st.sec, 0);
+                const mins = Math.round(totalSec / 60);
+                return `
+                  <div class="flex flex-col overflow-hidden rounded-3xl border border-[#dfe6e0] bg-white shadow-sm">
+                    <div class="bg-gradient-to-br ${rt.color} p-5 text-white">
+                      <span class="text-3xl">${rt.emoji}</span>
+                      <h3 class="mt-3 text-lg font-extrabold">${escapeHtml(rt.title)}</h3>
+                      <p class="mt-1 text-xs text-white/85">${escapeHtml(rt.subtitle)}</p>
+                      <div class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold backdrop-blur">
+                        <span>~${mins} dk</span>
+                        <span>·</span>
+                        <span>${rt.steps.length} poz</span>
+                      </div>
+                    </div>
+                    <div class="flex-1 p-4 space-y-2">
+                      ${rt.steps
+                        .map((st, idx) => {
+                          const pose = POSES.find((p) => p.id === st.poseId);
+                          return `
+                            <div class="flex items-center justify-between text-xs text-[#3b5046]">
+                              <span class="truncate">${idx + 1}. ${escapeHtml(pose?.name || '')}</span>
+                              <span class="tabular-nums font-semibold text-[#7a8f84]">${st.sec} sn</span>
+                            </div>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                    <div class="border-t border-[#ebf0ec] p-4">
+                      <button
+                        type="button"
+                        data-start-routine="${escapeHtml(rt.id)}"
+                        class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#2d4f43] py-2.5 text-xs font-bold text-white transition hover:bg-[#233e34]"
+                      >
+                        <i data-lucide="play" class="h-4 w-4"></i>
+                        Akışı Başlat
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        syncUI();
+        if (state.tab === 'routines') {
+          els.mainContent.innerHTML = renderRoutines();
+        } else {
+          renderChips();
+          els.mainContent.innerHTML = renderPoses();
+        }
+        refreshIcons();
+      }
+
+      // Poz detay zamanlayıcı
+      function stopPoseTimer() {
+        if (state.poseTimerInterval) {
+          clearInterval(state.poseTimerInterval);
+          state.poseTimerInterval = null;
+        }
+        state.poseTimerRunning = false;
+        updatePoseTimerUI();
+      }
+
+      function updatePoseTimerUI() {
+        els.dPoseTimerText.textContent = fmtSec(state.poseTimerSec);
+        els.dTimerToggleBtn.innerHTML = state.poseTimerRunning
+          ? '<i data-lucide="pause" class="h-3.5 w-3.5"></i>Duraklat'
+          : '<i data-lucide="play" class="h-3.5 w-3.5"></i>Başlat';
+        refreshIcons();
+      }
+
+      function openPoseDetail(id) {
+        const p = POSES.find((x) => x.id === id);
+        if (!p) return;
+        stopPoseTimer();
+        state.activePoseId = id;
+        state.poseTimerInit = p.durationSec;
+        state.poseTimerSec = p.durationSec;
+        updatePoseTimerUI();
+
+        els.dCategoryBadge.textContent = `${p.category} · ${p.level}`;
+        els.dIcon.textContent = p.emoji;
+        els.dName.textContent = p.name;
+        els.dSanskrit.textContent = `${p.sanskrit} · ${p.focus}`;
+        els.dFavBtn.innerHTML = `<i data-lucide="heart" class="h-4 w-4 ${isFav(p.id) ? 'fill-white text-white' : ''}"></i>`;
+
+        els.detailBody.innerHTML = `
+          <div class="overflow-hidden rounded-2xl border border-[#dce6df] bg-[#eef4f0] p-2">
+            <div class="mx-auto h-44 max-w-sm">
+              ${getPoseSvg(p.id, 'h-full w-full')}
+            </div>
+            <p class="pb-1 text-center text-[10px] font-medium text-[#5e7368]">Temsili duruş ve hizalama çizimi</p>
+          </div>
+
+          <div>
+            <h3 class="mb-2.5 text-sm font-extrabold text-[#1e2923]">Ne İşe Yarar?</h3>
+            <ul class="space-y-2">
+              ${p.benefits
+                .map(
+                  (b) => `
+                    <li class="flex items-start gap-2.5 rounded-xl bg-[#f3f7f4] px-3 py-2 text-xs leading-relaxed text-[#2d4036]">
+                      <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-[#2d4f43]"></i>
+                      <span>${escapeHtml(b)}</span>
+                    </li>
+                  `
+                )
+                .join('')}
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="mb-2.5 text-sm font-extrabold text-[#1e2923]">Nasıl Yapılır?</h3>
+            <ol class="space-y-2">
+              ${p.steps
+                .map(
+                  (s, i) => `
+                    <li class="flex items-start gap-3 text-xs leading-relaxed text-[#384c42]">
+                      <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2d4f43] text-[10px] font-bold text-white">${i + 1}</span>
+                      <span>${escapeHtml(s)}</span>
+                    </li>
+                  `
+                )
+                .join('')}
+            </ol>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="rounded-2xl border border-[#dce8e1] bg-[#f4f9f6] p-3.5">
+              <p class="flex items-center gap-1.5 text-xs font-bold text-[#2d4f43]">
+                <i data-lucide="wind" class="h-4 w-4"></i>
+                Nefes İpucu
+              </p>
+              <p class="mt-1 text-xs leading-relaxed text-[#42574c]">${escapeHtml(p.breath)}</p>
+            </div>
+            <div class="rounded-2xl border border-[#efd7ce] bg-[#fbf4f1] p-3.5">
+              <p class="flex items-center gap-1.5 text-xs font-bold text-[#9b4e38]">
+                <i data-lucide="shield-alert" class="h-4 w-4"></i>
+                Dikkat Edilecekler
+              </p>
+              <p class="mt-1 text-xs leading-relaxed text-[#6b3c2d]">${escapeHtml(p.caution)}</p>
+            </div>
+          </div>
+        `;
+
+        els.detailOverlay.classList.remove('hidden');
+        refreshIcons();
+      }
+
+      function closeDetail() {
+        stopPoseTimer();
+        state.activePoseId = null;
+        els.detailOverlay.classList.add('hidden');
+      }
+
+      // Rehberli Akış
+      function stopRoutineTimer() {
+        if (state.rtInterval) {
+          clearInterval(state.rtInterval);
+          state.rtInterval = null;
+        }
+        state.rtRunning = false;
+        els.rtToggleBtn.textContent = 'Başlat';
+      }
+
+      function renderRoutineStep() {
+        const rt = state.activeRoutine;
+        if (!rt) return;
+        const step = rt.steps[state.rtIndex];
+        const pose = POSES.find((p) => p.id === step.poseId);
+        const pct = ((state.rtIndex + 1) / rt.steps.length) * 100;
+
+        els.rtTitle.textContent = rt.title;
+        els.rtStepLabel.textContent = `Adım ${state.rtIndex + 1} / ${rt.steps.length}`;
+        els.rtProgressBar.style.width = `${pct}%`;
+        els.rtPoseIcon.innerHTML = getPoseSvg(pose?.id || 'p1', 'h-full w-full');
+        els.rtPoseName.textContent = pose?.name || '';
+        els.rtPoseCue.textContent = pose?.breath || '';
+        els.rtTimer.textContent = fmtSec(state.rtSec);
+        els.rtToggleBtn.textContent = state.rtRunning ? 'Duraklat' : 'Başlat';
+      }
+
+      function openRoutine(id) {
+        const rt = ROUTINES.find((x) => x.id === id);
+        if (!rt) return;
+        stopRoutineTimer();
+        state.activeRoutine = rt;
+        state.rtIndex = 0;
+        state.rtSec = rt.steps[0].sec;
+        renderRoutineStep();
+        els.routineOverlay.classList.remove('hidden');
+        refreshIcons();
+      }
+
+      function closeRoutine() {
+        stopRoutineTimer();
+        state.activeRoutine = null;
+        els.routineOverlay.classList.add('hidden');
+      }
+
+      function advanceRoutine() {
+        const rt = state.activeRoutine;
+        if (!rt) return;
+        if (state.rtIndex < rt.steps.length - 1) {
+          state.rtIndex++;
+          state.rtSec = rt.steps[state.rtIndex].sec;
+          playGentleBell();
+          renderRoutineStep();
+        } else {
+          stopRoutineTimer();
+          playGentleBell();
+          state.completed++;
+          saveData();
+          syncUI();
+          closeRoutine();
+          showToast('Tebrikler! Akışı tamamladınız 🌿');
+        }
+      }
+
+      // Event bağlantıları
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.tab = btn.dataset.tab;
+          render();
+        });
+      });
+
+      els.categoryChips.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-cat]');
+        if (!chip) return;
+        state.category = chip.dataset.cat;
+        render();
+      });
+
+      els.searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        render();
+      });
+      els.clearSearchBtn.addEventListener('click', () => {
+        state.search = '';
+        els.searchInput.value = '';
+        render();
+      });
+      els.levelSelect.addEventListener('change', (e) => {
+        state.level = e.target.value;
+        render();
+      });
+
+      els.mainContent.addEventListener('click', (e) => {
+        const favBtn = e.target.closest('[data-fav]');
+        if (favBtn) {
+          e.stopPropagation();
+          toggleFav(favBtn.dataset.fav);
+          return;
+        }
+        const rtBtn = e.target.closest('[data-start-routine]');
+        if (rtBtn) {
+          openRoutine(rtBtn.dataset.startRoutine);
+          return;
+        }
+        const card = e.target.closest('[data-open-pose]');
+        if (card) openPoseDetail(card.dataset.openPose);
+      });
+
+      els.closeDetailBtn.addEventListener('click', closeDetail);
+      els.detailOverlay.addEventListener('click', (e) => {
+        if (e.target === els.detailOverlay) closeDetail();
+      });
+      els.dFavBtn.addEventListener('click', () => {
+        if (!state.activePoseId) return;
+        toggleFav(state.activePoseId);
+        els.dFavBtn.innerHTML = `<i data-lucide="heart" class="h-4 w-4 ${isFav(state.activePoseId) ? 'fill-white text-white' : ''}"></i>`;
+        refreshIcons();
+      });
+
+      els.dTimerResetBtn.addEventListener('click', () => {
+        stopPoseTimer();
+        state.poseTimerSec = state.poseTimerInit;
+        updatePoseTimerUI();
+      });
+
+      els.dTimerToggleBtn.addEventListener('click', () => {
+        if (state.poseTimerRunning) {
+          stopPoseTimer();
+          return;
+        }
+        if (state.poseTimerSec <= 0) state.poseTimerSec = state.poseTimerInit;
+        state.poseTimerRunning = true;
+        updatePoseTimerUI();
+        state.poseTimerInterval = setInterval(() => {
+          state.poseTimerSec--;
+          if (state.poseTimerSec <= 0) {
+            state.poseTimerSec = 0;
+            stopPoseTimer();
+            playGentleBell();
+            state.completed++;
+            saveData();
+            syncUI();
+            showToast('Poz süresi tamamlandı!');
+          } else {
+            updatePoseTimerUI();
+          }
+        }, 1000);
+      });
+
+      // Akış kontrolleri
+      els.closeRoutineBtn.addEventListener('click', closeRoutine);
+      els.routineOverlay.addEventListener('click', (e) => {
+        if (e.target === els.routineOverlay) closeRoutine();
+      });
+      els.rtPrevBtn.addEventListener('click', () => {
+        if (!state.activeRoutine || state.rtIndex === 0) return;
+        state.rtIndex--;
+        state.rtSec = state.activeRoutine.steps[state.rtIndex].sec;
+        renderRoutineStep();
+      });
+      els.rtNextBtn.addEventListener('click', advanceRoutine);
+      els.rtToggleBtn.addEventListener('click', () => {
+        if (state.rtRunning) {
+          stopRoutineTimer();
+          return;
+        }
+        state.rtRunning = true;
+        renderRoutineStep();
+        state.rtInterval = setInterval(() => {
+          state.rtSec--;
+          if (state.rtSec <= 0) {
+            advanceRoutine();
+          } else {
+            els.rtTimer.textContent = fmtSec(state.rtSec);
+          }
+        }, 1000);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (!els.routineOverlay.classList.contains('hidden')) closeRoutine();
+        else if (!els.detailOverlay.classList.contains('hidden')) closeDetail();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
